@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOCKNESIA — Solution Your Key | Spesialis Kunci Mobil &amp; Motor Batam, Kepri</title>
+  <meta name="description" content="Ahli kunci mobil, smart key immobilizer, dan motor keyless di Batam, Karimun & Kepri. Teknisi Faisal Nurda datang langsung ke lokasi Anda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { obsidian: '#03071E', cobalt: '#0A24E8', skyglow: '#38BDF8' },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    html, body { background: #03071E; color: #F1F5F9; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: clip; }
+    .font-display { font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(10, 22, 66, 0.78) 0%, rgba(4, 10, 36, 0.85) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.14), 0 20px 50px -20px rgba(2, 6, 23, 0.85), 0 0 32px -16px rgba(10, 36, 232, 0.45);
+    }
+    .glass-subtle {
+      background: linear-gradient(160deg, rgba(9, 20, 58, 0.68) 0%, rgba(3, 8, 30, 0.78) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .nav-glass {
+      background: rgba(3, 8, 32, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.12), 0 12px 36px -12px rgba(2, 6, 23, 0.9);
+    }
+    .headline-grad {
+      background: linear-gradient(125deg, #FFFFFF 0%, #E0F2FE 48%, #38BDF8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .cta-cobalt {
+      background: linear-gradient(135deg, #0A24E8 0%, #1D4ED8 55%, #0284C7 100%);
+      box-shadow: 0 0 0 1px rgba(125,211,252,0.35), 0 10px 30px -8px rgba(10,36,232,0.75);
+    }
+    .cta-wa {
+      background: linear-gradient(135deg, #16A34A 0%, #10B981 100%);
+      box-shadow: 0 0 0 1px rgba(134,239,172,0.35), 0 12px 30px -8px rgba(16,185,129,0.6);
+    }
+    .tilt-card { transition: transform 180ms ease-out; will-change: transform; }
+    @keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+    .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+    .marquee-track-rev { display: flex; width: max-content; animation: marquee 44s linear infinite reverse; }
+    .marquee-wrap:hover .marquee-track, .marquee-wrap:hover .marquee-track-rev { animation-play-state: paused; }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased">
+  <!-- Navbar -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-6xl nav-glass rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 sm:gap-6">
+      <a href="#beranda" class="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M11 8.5C14.8 4.8 21.2 4.8 25 8.5" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M14.2 11.4C16.3 9.4 19.7 9.4 21.8 11.4" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"/>
+          <rect x="10.5" y="14" width="15" height="18" rx="5" fill="#06123C" stroke="#38BDF8" stroke-width="2"/>
+          <circle cx="18" cy="21" r="2.1" fill="#38BDF8"/>
+          <rect x="16.9" y="22.8" width="2.2" height="4.4" rx="1" fill="#E0F2FE"/>
+        </svg>
+        <span class="font-display text-lg font-bold tracking-[0.06em] text-white inline-flex items-center">
+          L<svg width="15" height="17" viewBox="0 0 18 20" fill="none" class="mx-[1px] -mt-[2px]" aria-label="O"><path d="M5 8.5V6.2C5 3.88 6.79 2 9 2C11.21 2 13 3.88 13 6.2V8.5" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round"/><rect x="2.2" y="8.2" width="13.6" height="10.2" rx="3" fill="#0A24E8" fill-opacity="0.35" stroke="#E0F2FE" stroke-width="1.9"/><circle cx="9" cy="12.6" r="1.4" fill="#38BDF8"/><path d="M9 13.7V15.5" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/></svg>CKNESIA
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#tentang" class="hover:text-white transition whitespace-nowrap">Tentang</a>
+        <a href="#teknologi-3d" class="hover:text-white transition whitespace-nowrap">Teknologi</a>
+        <a href="#layanan" class="hover:text-white transition whitespace-nowrap">Layanan</a>
+        <a href="#estimasi" class="hover:text-white transition whitespace-nowrap">Estimasi Cepat</a>
+      </nav>
+      <a href="https://wa.me/6282268335518?text=Halo%20LOCKNESIA%20(Faisal%20Nurda)%2C%20saya%20butuh%20layanan%20darurat%2024%20jam." target="_blank" rel="noopener noreferrer" class="cta-cobalt inline-flex items-center gap-1.5 rounded-full px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white whitespace-nowrap shrink-0">
+        <span class="hidden sm:inline">Darurat 24 Jam</span>
+        <span class="sm:hidden">Darurat</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- STICKY SCROLL-DRIVEN 3D HERO -->
+    <section id="beranda" class="relative h-[195vh] sm:h-[215vh] bg-obsidian">
+      <div class="sticky top-0 h-[100svh] min-h-[600px] flex flex-col justify-between overflow-hidden pt-[96px] sm:pt-[108px] pb-5 sm:pb-7 px-4 sm:px-6 lg:px-8">
+        <div id="webgl-mount" class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-0 z-[1] pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle at 50% 44%, rgba(10,36,232,0.34) 0%, rgba(56,189,248,0.08) 28%, transparent 58%);"></div>
+        <div class="absolute inset-x-0 bottom-0 h-28 z-[2] pointer-events-none bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent" aria-hidden="true"></div>
+
+        <div class="relative z-10 mx-auto max-w-4xl w-full text-center">
+          <p class="font-display text-xs sm:text-sm font-semibold tracking-[0.26em] text-skyglow uppercase">Solution Your Key</p>
+          <p class="mt-1.5 text-[11px] sm:text-sm text-slate-300/90 leading-snug">Spesialis Kunci Mobil &amp; Motor Keyless · Batam, Karimun &amp; Kepri</p>
+        </div>
+
+        <div class="flex-1 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 mx-auto max-w-4xl w-full flex flex-col items-center gap-2">
+          <p id="inspect-caption" class="text-[11px] sm:text-xs text-sky-200/90 text-center px-2 leading-snug min-h-[1.25rem]">
+            Gulir ke bawah untuk membuka lapisan smart key 3D.
+          </p>
+          <div class="w-full flex justify-center">
+            <div id="inspect-tabs" class="nav-glass rounded-full p-1 inline-flex items-center justify-center gap-0.5 sm:gap-1 max-w-full">
+              <button data-mode="scroll" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold bg-cobalt text-white whitespace-nowrap shrink-0">Scroll</button>
+              <button data-mode="assembled" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap shrink-0">Utuh</button>
+              <button data-mode="exploded" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap shrink-0">Exploded</button>
+              <button data-mode="core" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap shrink-0">PCB</button>
+              <button data-mode="blade" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap shrink-0">CNC</button>
+            </div>
+          </div>
+          <div class="w-36 sm:w-48 h-[2px] rounded-full bg-sky-400/20 overflow-hidden mt-0.5">
+            <div id="hero-bar" class="h-full bg-gradient-to-r from-cobalt to-skyglow" style="width: 0%;"></div>
+          </div>
+          <a href="#tentang" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-slate-300/85 hover:text-white">
+            Scroll untuk info &amp; WhatsApp ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED DESCRIPTION & WHATSAPP CTA BELOW HERO -->
+    <section id="tentang" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-sky-400/12" style="background: radial-gradient(ellipse at 50% 0%, rgba(10,36,232,0.22) 0%, #03071E 62%);">
+      <div class="mx-auto max-w-4xl text-center">
+        <p data-scroll-item class="text-xs sm:text-sm font-medium text-skyglow mb-5 tracking-wide will-change-transform">Home Service Batam, Karimun &amp; Kepri</p>
+        <h1 data-scroll-item class="font-display font-bold headline-grad leading-[1.06] tracking-tight mx-auto will-change-transform" style="font-size: clamp(2.15rem, 5.2vw, 4.1rem); text-wrap: balance;">
+          Ahli Kunci Mobil, Smart Key &amp; Motor Keyless.
+        </h1>
+        <p data-scroll-item class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto will-change-transform">
+          Solusi presisi untuk kunci hilang total (All Key Lost), duplikat remote immobilizer, hingga buka pintu mobil tanpa gores. Teknisi datang langsung ke lokasi Anda.
+        </p>
+        <div data-scroll-item class="mt-9 flex flex-col sm:flex-row justify-center gap-3.5 max-w-md sm:max-w-none mx-auto will-change-transform">
+          <a href="https://wa.me/6282268335518" target="_blank" rel="noopener noreferrer" class="cta-wa inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm sm:text-base font-bold text-white whitespace-nowrap">
+            Panggil via WhatsApp
+          </a>
+          <a href="#layanan" class="glass-subtle inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm sm:text-base font-semibold text-sky-100 hover:text-white whitespace-nowrap">
+            Jelajahi Layanan ↓
+          </a>
+        </div>
+        <div data-scroll-item class="mt-10 pt-6 border-t border-sky-400/15 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-300 will-change-transform">
+          <span>Solution Your Key</span><span>·</span><span>Teknisi: Faisal Nurda</span><span>·</span><span>WA 0822-6833-5518</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teknologi & Keahlian -->
+    <section id="teknologi-3d" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-sky-400/10 bg-obsidian">
+      <div class="mx-auto max-w-6xl">
+        <div data-scroll-item class="max-w-2xl mb-12 will-change-transform">
+          <p class="text-xs sm:text-sm font-medium text-skyglow mb-3 tracking-wide">Teknologi &amp; Keahlian</p>
+          <h2 class="font-display font-bold text-white tracking-tight" style="font-size: clamp(1.9rem, 3.6vw, 3rem); text-wrap: balance;">
+            Anatomi Smart Key &amp; Sistem Immobilizer Modern
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <div data-scroll-card class="glass-panel rounded-2xl p-6 sm:p-7 will-change-transform">
+            <span class="text-xs font-semibold text-skyglow">01 · Lapisan Inti PCB</span>
+            <h3 class="font-display text-xl font-bold text-white mt-3">Chip Transponder &amp; Immobilizer</h3>
+            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">Pemrograman ulang kode ECU, Smart Box, dan frekuensi 315/433 MHz dengan perangkat diagnostik modern.</p>
+          </div>
+          <div data-scroll-card class="glass-panel rounded-2xl p-6 sm:p-7 will-change-transform">
+            <span class="text-xs font-semibold text-skyglow">02 · Keamanan Penuh</span>
+            <h3 class="font-display text-xl font-bold text-white mt-3">Reset &amp; Hapus Data Kunci Hilang</h3>
+            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">Keamanan penuh agar remote lama yang hilang tidak dapat menyalakan kendaraan lagi.</p>
+          </div>
+          <div data-scroll-card class="glass-panel rounded-2xl p-6 sm:p-7 will-change-transform">
+            <span class="text-xs font-semibold text-skyglow">03 · Mekanik &amp; Laser Cut</span>
+            <h3 class="font-display text-xl font-bold text-white mt-3">Pemotongan Kunci Darurat CNC Presisi</h3>
+            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">Duplikasi alur bilah darurat laser maupun manual dengan akurasi mikron.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Layanan -->
+    <section id="layanan" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian">
+      <div class="mx-auto max-w-6xl">
+        <h2 data-scroll-item class="font-display font-bold text-white tracking-tight mb-10 will-change-transform" style="font-size: clamp(1.9rem, 3.6vw, 3rem);">Layanan Spesialis LOCKNESIA</h2>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <div data-scroll-card class="md:col-span-7 glass-panel tilt-card rounded-3xl p-8 will-change-transform">
+            <span class="font-display text-sm font-semibold text-skyglow">01 · Layanan Darurat</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-3">Hilang Semua Kunci (All Key Lost)</h3>
+            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">Tanpa perlu derek mobil ke bengkel resmi. Teknisi langsung menuju lokasi Anda untuk pembuatan &amp; pemrograman ulang immobilizer.</p>
+          </div>
+          <div data-scroll-card class="md:col-span-5 glass-panel tilt-card rounded-3xl p-8 will-change-transform">
+            <span class="font-display text-sm font-semibold text-skyglow">02 · Cadangan &amp; Upgrade</span>
+            <h3 class="font-display text-2xl font-bold text-white mt-3">Duplikat &amp; Upgrade Smart Key / Flip Key</h3>
+            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">Tambah cadangan remote sebelum hilang total atau upgrade kunci standar menjadi flip key modern.</p>
+          </div>
+          <div data-scroll-card class="md:col-span-5 glass-panel tilt-card rounded-3xl p-8 will-change-transform">
+            <span class="font-display text-sm font-semibold text-skyglow">03 · Tanpa Gores</span>
+            <h3 class="font-display text-2xl font-bold text-white mt-3">Buka Pintu Mobil Terkunci Tanpa Merusak</h3>
+            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">Ditangani dengan peralatan profesional bebas gores (diliput Otomotif Kompas).</p>
+          </div>
+          <div data-scroll-card class="md:col-span-7 glass-panel tilt-card rounded-3xl p-8 will-change-transform">
+            <span class="font-display text-sm font-semibold text-skyglow">04 · Roda Dua Keyless</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-3">Servis &amp; Duplikat Motor Keyless</h3>
+            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">Spesialis Vespa, Yamaha NMAX, Aerox, Honda PCX, Vario, ADV, Scoopy, serta pembacaan barcode ID SCU.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merek & Keamanan -->
+    <section id="merek" class="py-20 overflow-hidden bg-obsidian border-t border-sky-400/10">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mb-8">
+        <h2 data-scroll-item class="font-display font-bold text-white tracking-tight will-change-transform" style="font-size: clamp(1.75rem, 3.2vw, 2.65rem);">Merek Kendaraan &amp; Motor Keyless</h2>
+      </div>
+      <div class="marquee-wrap py-2"><div id="marquee-cars" class="marquee-track gap-4"></div></div>
+      <div class="marquee-wrap py-2 mt-1"><div id="marquee-motos" class="marquee-track-rev gap-4"></div></div>
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-10">
+        <div data-scroll-card class="glass-panel rounded-2xl p-6 sm:p-7 border border-sky-400/35 will-change-transform">
+          <h3 class="font-display text-base sm:text-lg font-bold text-white">Prosedur Wajib: Verifikasi STNK &amp; KTP Pemilik Sah demi Keamanan Kendaraan Anda.</h3>
+          <p class="mt-1 text-sm text-slate-300">Teknisi akan mencocokkan dokumen kepemilikan sebelum memulai pengerjaan kunci maupun pembukaan pintu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form WhatsApp -->
+    <section id="estimasi" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-sky-400/10" style="background: radial-gradient(ellipse at 85% 50%, rgba(10,36,232,0.16) 0%, #03071E 60%);">
+      <div class="mx-auto max-w-6xl">
+        <h2 data-scroll-item class="font-display font-bold text-white tracking-tight mb-8 will-change-transform" style="font-size: clamp(1.9rem, 3.6vw, 3rem);">Kirim Lokasi &amp; Kendala ke WhatsApp</h2>
+        <div data-scroll-card class="glass-panel rounded-3xl p-6 sm:p-10 will-change-transform">
+          <form id="wa-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="f-type" class="block text-sm font-medium text-sky-100 mb-2">Jenis Kendaraan</label>
+              <select id="f-type" class="w-full rounded-xl bg-obsidian/90 border border-sky-400/25 px-4 py-3 text-sm text-white">
+                <option value="Mobil">Mobil / SUV / MPV</option>
+                <option value="Motor">Motor Keyless</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-model" class="block text-sm font-medium text-sky-100 mb-2">Merek &amp; Tipe</label>
+              <input id="f-model" required type="text" placeholder="Contoh: Honda HR-V / Yamaha NMAX" class="w-full rounded-xl bg-obsidian/90 border border-sky-400/25 px-4 py-3 text-sm text-white" />
+            </div>
+            <div>
+              <label for="f-issue" class="block text-sm font-medium text-sky-100 mb-2">Kendala</label>
+              <select id="f-issue" class="w-full rounded-xl bg-obsidian/90 border border-sky-400/25 px-4 py-3 text-sm text-white">
+                <option>Hilang Semua Kunci (All Key Lost)</option>
+                <option>Duplikat Smart Key / Remote</option>
+                <option>Upgrade Flip Key</option>
+                <option>Pintu Mobil Terkunci</option>
+                <option>Servis Motor Keyless / Ganti Baterai</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-loc" class="block text-sm font-medium text-sky-100 mb-2">Lokasi di Batam / Kepri</label>
+              <input id="f-loc" required type="text" placeholder="Contoh: Batam Centre, Nagoya, Karimun" class="w-full rounded-xl bg-obsidian/90 border border-sky-400/25 px-4 py-3 text-sm text-white" />
+            </div>
+            <div class="sm:col-span-2 pt-2">
+              <button type="submit" class="cta-wa w-full sm:w-auto min-w-0 inline-flex items-center justify-center rounded-xl px-5 sm:px-7 py-3.5 text-sm font-bold text-white text-center overflow-hidden">
+                <span class="truncate sm:whitespace-normal">Kirim ke WhatsApp<span class="hidden sm:inline font-semibold opacity-95"> · 0822-6833-5518</span></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-sky-400/15 bg-[#020518] px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mx-auto max-w-6xl flex flex-col md:flex-row justify-between gap-6 text-sm text-slate-300">
+      <div>
+        <div class="font-display font-bold text-white text-lg">LOCKNESIA</div>
+        <p class="mt-1 text-slate-400">Solution Your Key — Teknisi Faisal Nurda · Batam, Kepri</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://wa.me/6282268335518" target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp 0822-6833-5518</a>
+        <span>·</span>
+        <a href="https://instagram.com/faisal_nurdaa" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram @faisal_nurdaa</a>
+        <span>·</span>
+        <a href="https://facebook.com/iecall" target="_blank" rel="noopener noreferrer" class="hover:text-white">Facebook Faisal Nurda (@iecall)</a>
+      </div>
+    </div>
+    <div class="mx-auto max-w-6xl mt-8 pt-6 border-t border-sky-400/10 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 text-xs text-slate-400">
+      <p>© 2026 LOCKNESIA — Solution Your Key.</p>
+      <span class="hidden sm:inline">·</span>
+      <p>
+        Developed by
+        <a href="https://wa.me/6282287094835" target="_blank" rel="noopener noreferrer" class="text-sky-200 hover:text-white font-semibold underline decoration-sky-400/35 underline-offset-4">
+          Maulana Ilham (WA 0822-8709-4835)
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <a id="float-wa" href="https://wa.me/6282268335518" target="_blank" rel="noopener noreferrer" class="cta-wa fixed bottom-5 right-5 z-40 rounded-full p-3.5 sm:px-5 sm:py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 opacity-0 translate-y-6 pointer-events-none">
+    <span class="hidden sm:inline">WhatsApp</span>
+    <span class="sm:hidden text-xs">WA</span>
+  </a>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const captions = {
+      assembled: 'Casing matte obsidian & trim krom presisi dengan tombol emboss backlit.',
+      exploded: 'Tiga lapisan terpisah: casing atas, inti PCB neon, serta bilah CNC.',
+      core: 'Chip transponder immobilizer, koil antena LF tembaga & baterai CR2032.',
+      blade: 'Bilah kunci darurat laser-cut berpresisi tinggi di casing bawah.',
+    };
+
+    const cars = ['Toyota','Honda','Suzuki','Mitsubishi','Daihatsu','Mazda','Nissan','Wuling','VW','Subaru','Ford','Hyundai','Kia'];
+    const motos = ['Vespa','Yamaha NMAX','Aerox','Honda PCX','Vario','ADV','Scoopy','Lexi','FreeGo'];
+    document.getElementById('marquee-cars').innerHTML = [...cars, ...cars].map(b => `<div class="glass-subtle rounded-xl px-6 py-3 font-display font-semibold text-white whitespace-nowrap">${b}</div>`).join('');
+    document.getElementById('marquee-motos').innerHTML = [...motos, ...motos].map(b => `<div class="glass-subtle rounded-xl px-5 py-2.5 text-sm font-medium text-sky-200 whitespace-nowrap">${b}</div>`).join('');
+
+    const floatWa = document.getElementById('float-wa');
+    const toggleWa = () => {
+      const hero = document.getElementById('beranda');
+      if (!hero) return;
+      const show = hero.getBoundingClientRect().bottom <= window.innerHeight * 0.92;
+      floatWa.classList.toggle('opacity-0', !show);
+      floatWa.classList.toggle('translate-y-6', !show);
+      floatWa.classList.toggle('pointer-events-none', !show);
+    };
+    window.addEventListener('scroll', toggleWa, { passive: true });
+    toggleWa();
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('[data-scroll-item]').forEach(el => {
+      gsap.fromTo(el, { y: 50, opacity: 0.08 }, {
+        y: 0, opacity: 1, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 62%', scrub: 0.65 },
+      });
+    });
+    gsap.utils.toArray('[data-scroll-card]').forEach((el, idx) => {
+      gsap.fromTo(el, { y: 56 + (idx % 3) * 14, scale: 0.96, opacity: 0.06 }, {
+        y: 0, scale: 1, opacity: 1, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 66%', scrub: 0.7 },
+      });
+    });
+
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.transform = `perspective(1000px) rotateX(${((0.5 - y) * 9).toFixed(2)}deg) rotateY(${((x - 0.5) * 9).toFixed(2)}deg) translate3d(0,-3px,0)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)'; });
+    });
+
+    document.getElementById('wa-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('f-type').value;
+      const model = document.getElementById('f-model').value.trim();
+      const issue = document.getElementById('f-issue').value;
+      const loc = document.getElementById('f-loc').value.trim();
+      const text = `Halo LOCKNESIA (Faisal Nurda), saya butuh bantuan ahli kunci:\n\n• Jenis Kendaraan: ${type}\n• Merek & Tipe: ${model}\n• Kendala: ${issue}\n• Lokasi: ${loc}\n\nSaya siap menunjukkan STNK & KTP pemilik sah saat teknisi tiba.`;
+      const a = document.createElement('a');
+      a.href = `https://wa.me/6282268335518?text=${encodeURIComponent(text)}`;
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+
+    // Centered Sticky Scroll-Driven Three.js Scene
+    const mount = document.getElementById('webgl-mount');
+    const getSize = () => ({ w: Math.max(1, mount.clientWidth || window.innerWidth), h: Math.max(1, mount.clientHeight || window.innerHeight) });
+    const init = getSize();
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.28;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(init.w, init.h);
+    mount.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x03071E);
+    scene.fog = new THREE.FogExp2(0x03071E, 0.036);
+
+    const camera = new THREE.PerspectiveCamera(38, init.w / init.h, 0.1, 100);
+    camera.position.set(0, 0.25, 8.2);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+
+    scene.add(new THREE.AmbientLight(0x213270, 0.58));
+    scene.add(new THREE.HemisphereLight(0x93c5fd, 0x060b2a, 1.15));
+    const keyLight = new THREE.DirectionalLight(0xfff7e8, 2.75); keyLight.position.set(5.5, 6.8, 7.5); scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x1d4ed8, 5.2); rimLight.position.set(-6.2, 2.8, -4.5); scene.add(rimLight);
+    const cyanRim = new THREE.DirectionalLight(0x38bdf8, 2.8); cyanRim.position.set(6.2, -1.2, -3.5); scene.add(cyanRim);
+    const cyanLight = new THREE.PointLight(0x38bdf8, 6.2, 20, 1.5); cyanLight.position.set(2.4, 2.0, 4.4); scene.add(cyanLight);
+
+    const fobShape = (w, h, rt, rb) => {
+      const hw = w/2, hh = h/2, tw = hw, bw = hw*0.84, s = new THREE.Shape();
+      s.moveTo(-bw+rb,-hh); s.lineTo(bw-rb,-hh); s.quadraticCurveTo(bw,-hh,bw,-hh+rb);
+      s.bezierCurveTo(tw*1.02,-hh*0.1,tw,hh*0.45,tw,hh-rt); s.quadraticCurveTo(tw,hh,tw-rt,hh);
+      s.lineTo(-tw+rt,hh); s.quadraticCurveTo(-tw,hh,-tw,hh-rt);
+      s.bezierCurveTo(-tw,hh*0.45,-tw*1.02,-hh*0.1,-bw,-hh+rb); s.quadraticCurveTo(-bw,-hh,-bw+rb,-hh);
+      return s;
+    };
+
+    const matteMat = new THREE.MeshPhysicalMaterial({ color: 0x0b1124, metalness: 0.14, roughness: 0.56, clearcoat: 0.3 });
+    const chromeMat = new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 0.96, roughness: 0.16, clearcoat: 0.5 });
+    const chipMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 2.2 });
+    const pcbMat = new THREE.MeshStandardMaterial({ color: 0x0b3634, metalness: 0.55, roughness: 0.35, emissive: 0x062c4d, emissiveIntensity: 0.45 });
+    const steelMat = new THREE.MeshPhysicalMaterial({ color: 0xcbd5e1, metalness: 0.94, roughness: 0.24 });
+
+    const root = new THREE.Group(), topShell = new THREE.Group(), innerCore = new THREE.Group(), bottomShell = new THREE.Group(), bladeGroup = new THREE.Group();
+    const outerGeo = new THREE.ExtrudeGeometry(fobShape(1.92,3.6,0.54,0.44), { depth: 0.26, bevelEnabled: true, bevelThickness: 0.09, bevelSize: 0.075, bevelSegments: 6 });
+    outerGeo.center();
+    topShell.add(new THREE.Mesh(outerGeo, matteMat));
+    [0.84, 0.16, -0.52].forEach(y => {
+      const btn = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.48, 0.1), new THREE.MeshStandardMaterial({ color: 0x162247, metalness: 0.5, roughness: 0.3, emissive: 0x0a24e8, emissiveIntensity: 0.45 }));
+      btn.position.set(0, y, 0.24); topShell.add(btn);
+    });
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.068, 16, 32, Math.PI), chromeMat);
+    loop.position.set(0, 1.78, -0.04); topShell.add(loop);
+
+    const pcbGeo = new THREE.ExtrudeGeometry(fobShape(1.56,3.04,0.36,0.3), { depth: 0.07, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012 });
+    pcbGeo.center();
+    innerCore.add(new THREE.Mesh(pcbGeo, pcbMat));
+    const chip = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.12), chipMat); chip.position.set(0, 0.18, 0.1); innerCore.add(chip);
+    const bat = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.14, 36), chromeMat); bat.rotation.x = Math.PI/2; bat.position.set(0, -0.82, 0.1); innerCore.add(bat);
+    const chipLight = new THREE.PointLight(0x38bdf8, 4.5, 6.5, 1.8); chipLight.position.set(0, 0.18, 0.6); innerCore.add(chipLight);
+
+    bottomShell.add(new THREE.Mesh(outerGeo, matteMat));
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.85, 0.1), steelMat); shaft.position.set(0, -1.05, 0); bladeGroup.add(shaft);
+    bladeGroup.position.y = -1.6; bottomShell.add(bladeGroup);
+    root.add(topShell, innerCore, bottomShell); scene.add(root);
+
+    const signalRings = [];
+    for (let i = 0; i < 4; i++) {
+      const g = new THREE.TorusGeometry(0.45, 0.016, 10, 48); g.rotateX(Math.PI/2);
+      const r = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55, depthWrite: false }));
+      r.position.y = 2.1; root.add(r); signalRings.push(r);
+    }
+
+    const grid = new THREE.GridHelper(56, 36, 0x38bdf8, 0x0a24e8);
+    grid.position.set(0, -4.6, -6); grid.material.transparent = true; grid.material.opacity = 0.35; scene.add(grid);
+
+    let inspectMode = 'scroll', heroRatio = 0, prevE = 0, flash = 0;
+    const capEl = document.getElementById('inspect-caption');
+    const barEl = document.getElementById('hero-bar');
+    const computeHero = () => {
+      const track = document.getElementById('beranda');
+      if (!track) return;
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      heroRatio = Math.max(0, Math.min(1, -track.getBoundingClientRect().top / scrollable));
+      barEl.style.width = `${Math.round(heroRatio * 100)}%`;
+      if (inspectMode === 'scroll') {
+        capEl.textContent = heroRatio < 0.14
+          ? 'Gulir ke bawah untuk membuka lapisan smart key 3D.'
+          : heroRatio < 0.42
+            ? 'Memisahkan casing atas, inti PCB, dan casing bawah...'
+            : heroRatio < 0.68
+              ? 'Exploded View: Chip transponder immobilizer, koil LF & bilah CNC.'
+              : 'Menyatu kembali — lanjut gulir untuk info layanan & WhatsApp.';
+      }
+    };
+    window.addEventListener('scroll', computeHero, { passive: true });
+    computeHero();
+
+    document.querySelectorAll('#inspect-tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        inspectMode = btn.dataset.mode;
+        if (inspectMode !== 'scroll') capEl.textContent = captions[inspectMode];
+        else computeHero();
+        document.querySelectorAll('#inspect-tabs button').forEach(b => {
+          b.className = b === btn
+            ? 'px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold bg-cobalt text-white whitespace-nowrap shrink-0'
+            : 'px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white whitespace-nowrap shrink-0';
+        });
+      });
+    });
+
+    const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+    window.addEventListener('pointermove', e => {
+      ptr.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      ptr.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      const { w, h } = getSize();
+      camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); computeHero();
+    });
+
+    const cur = { y: 0.42, rotX: 0.14, rotY: -0.4, e: 0, by: -1.6, cz: init.w >= 1024 ? 8.1 : 11.4 };
+    let last = performance.now(), t = 0;
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+      const track = document.getElementById('beranda');
+      if (track && -track.getBoundingClientRect().top > track.offsetHeight) return;
+
+      ptr.x = THREE.MathUtils.damp(ptr.x, ptr.tx, 5.5, dt);
+      ptr.y = THREE.MathUtils.damp(ptr.y, ptr.ty, 5.5, dt);
+      const { w } = getSize();
+      const desk = w >= 1024, tab = w >= 640 && w < 1024;
+      const baseY = desk ? 0.28 : tab ? 0.36 : 0.48;
+      let ty = baseY, te = 0, tryRot = -0.4, tby = -1.6, cz = desk ? 8.1 : tab ? 9.8 : 11.4;
+
+      if (inspectMode === 'scroll') {
+        const p = heroRatio;
+        te = p < 0.1 ? 0 : p < 0.4 ? (p - 0.1) / 0.3 : p < 0.68 ? 1 : Math.max(0, 1 - (p - 0.68) / 0.28);
+        if (prevE > 0.22 && te <= 0.22 && p > 0.68) flash = 1;
+        prevE = te;
+        tryRot = THREE.MathUtils.lerp(-0.38, -0.78, Math.sin(p * Math.PI)) + p * 0.6;
+        tby = THREE.MathUtils.lerp(-1.58, -2.28, te);
+        cz = (desk ? 7.9 : tab ? 9.6 : 11.2) + te * (desk ? 1.1 : 1.5);
+        ty = baseY + te * (desk ? 0.1 : 0.26);
+      } else if (inspectMode === 'assembled') { te = 0; tryRot = -0.32 + Math.sin(t * 0.55) * 0.35; cz = desk ? 7.8 : 10.9; }
+      else if (inspectMode === 'exploded') { te = 1; tryRot = -0.64; tby = -2.28; cz = desk ? 8.95 : 12.6; ty = baseY + (desk ? 0.1 : 0.26); }
+      else if (inspectMode === 'core') { te = 1; tryRot = 0.12; tby = -1.95; cz = desk ? 7.6 : 11.2; }
+      else if (inspectMode === 'blade') { te = 0.5; ty = desk ? 1.45 : 1.42; tryRot = 0.24; tby = -2.55; cz = desk ? 7.8 : 11.2; }
+
+      flash = flash > 0.005 ? THREE.MathUtils.damp(flash, 0, 3.2, dt) : 0;
+      cur.y = THREE.MathUtils.damp(cur.y, ty, 4.4, dt);
+      cur.e = THREE.MathUtils.damp(cur.e, te, 5.2, dt); cur.cz = THREE.MathUtils.damp(cur.cz, cz, 4.2, dt);
+      cur.rotX = THREE.MathUtils.damp(cur.rotX, 0.14 + ptr.y * 0.15, 4.6, dt);
+      cur.rotY = THREE.MathUtils.damp(cur.rotY, tryRot + ptr.x * 0.26, 4.6, dt);
+      cur.by = THREE.MathUtils.damp(cur.by, tby, 5.2, dt);
+
+      camera.position.z = cur.cz;
+      camera.lookAt(0, 0.15, 0);
+      root.position.set(0, cur.y + Math.sin(t * 1.35) * 0.08, 0);
+      root.rotation.set(cur.rotX, cur.rotY, -ptr.x * 0.04);
+      root.scale.setScalar(desk ? 0.94 : tab ? 0.74 : 0.66);
+      topShell.position.set(-1.5 * cur.e, 0, THREE.MathUtils.lerp(0.24, 1.32, cur.e));
+      bottomShell.position.set(1.5 * cur.e, 0, THREE.MathUtils.lerp(-0.24, -1.24, cur.e));
+      bladeGroup.position.y = cur.by;
+      chipMat.emissiveIntensity = 1.9 + cur.e * 2.2 + Math.sin(t * 3.1) * 0.6 + flash * 4.5;
+      chipLight.intensity = 3.2 + cur.e * 7.5 + flash * 14;
+
+      signalRings.forEach((ring, i) => {
+        const ph = (t * 0.68 + i * 0.25) % 1;
+        ring.scale.set(0.65 + ph * 2.9, 1, 0.65 + ph * 2.9);
+        ring.position.y = 2.1 + ph * 1.4;
+        ring.material.opacity = (1 - ph) * (0.55 + cur.e * 0.25 + flash * 0.35);
+      });
+      grid.position.z = -6 + ((t * 1.2) % (56 / 36));
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

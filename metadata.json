@@ -1,0 +1,6 @@
+{
+  "name": "LOCKNESIA — Solution Your Key",
+  "description": "Spesialis ahli kunci mobil, smart key immobilizer, dan motor keyless Batam, Karimun & Kepri dengan layanan home service 24 jam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
