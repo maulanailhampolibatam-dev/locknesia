@@ -15,6 +15,8 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
+  Vault,
+  Watch,
   Wrench,
   X,
 } from 'lucide-react';
@@ -63,55 +65,99 @@ const MOTO_BRANDS = [
   'Suzuki GSX-R150',
 ];
 
-const INSPECT_OPTIONS: Array<{ id: InspectMode; label: string; caption: string }> = [
+const INSPECT_OPTIONS: Array<{
+  id: InspectMode;
+  label: string;
+  caption: string;
+  actionOnLabel?: string;
+  actionOffLabel?: string;
+}> = [
   {
     id: 'scroll',
     label: 'Scroll',
-    caption: 'Gulir ke bawah untuk membuka 3 lapisan smart key secara interaktif.',
+    caption: 'Gulir ke bawah untuk menjelajahi Kunci 3D, Servis Jam & Buka Brankas.',
   },
   {
-    id: 'assembled',
-    label: 'Utuh',
-    caption: 'Casing matte obsidian & trim krom presisi dengan tombol emboss backlit.',
+    id: 'key',
+    label: 'Kunci 3D',
+    caption: 'Smart key obsidian & trim krom — buka 3 lapisan PCB & bilah CNC.',
+    actionOnLabel: 'Tutup Casing',
+    actionOffLabel: 'Buka Exploded',
   },
   {
-    id: 'exploded',
-    label: 'Exploded',
-    caption: 'Tiga lapisan terpisah: casing atas, inti PCB neon, serta bilah CNC.',
+    id: 'watch',
+    label: 'Jam',
+    caption: 'Servis jam tangan presisi — lihat susunan kaca safir, dial & roda gigi.',
+    actionOnLabel: 'Rakit Jam',
+    actionOffLabel: 'Buka Mesin',
   },
   {
-    id: 'core',
-    label: 'PCB',
-    caption: 'Chip transponder immobilizer, koil antena LF tembaga & baterai CR2032.',
-  },
-  {
-    id: 'blade',
-    label: 'CNC',
-    caption: 'Bilah kunci darurat laser-cut berpresisi tinggi di casing bawah.',
+    id: 'safe',
+    label: 'Brankas',
+    caption: 'Putar roda vault, tarik baut baja & buka pintu brankas tanpa merusak.',
+    actionOnLabel: 'Kunci Brankas',
+    actionOffLabel: 'Buka Brankas',
   },
 ];
 
 export function App() {
   const [inspectMode, setInspectMode] = useState<InspectMode>('scroll');
+  const [actionActive, setActionActive] = useState(false);
   const [heroProgress, setHeroProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showFloatWa, setShowFloatWa] = useState(false);
   const pageRef = useRef<HTMLDivElement | null>(null);
+  const headlineParallaxRef = useRef<HTMLDivElement | null>(null);
 
   const activeInspect =
     INSPECT_OPTIONS.find((item) => item.id === inspectMode) ?? INSPECT_OPTIONS[0];
+
+  const handleModeChange = (nextMode: InspectMode) => {
+    setInspectMode(nextMode);
+    // Default showcase state when manually picking a tab feels exciting & immediate
+    setActionActive(nextMode === 'safe' || nextMode === 'watch');
+  };
+
+  const handlePointerParallax = (px: number, py: number) => {
+    const el = headlineParallaxRef.current;
+    if (!el) return;
+    el.style.transform = `translate3d(${(-px * 18).toFixed(1)}px, ${(-py * 12).toFixed(1)}px, 0)`;
+  };
+
+  // Active chapter title rendered giant BEHIND the 3D WebGL objects for cinema depth
+  const activeChapterKey: 'key' | 'watch' | 'safe' =
+    inspectMode !== 'scroll'
+      ? inspectMode
+      : heroProgress < 0.34
+        ? 'key'
+        : heroProgress < 0.66
+          ? 'watch'
+          : 'safe';
+
+  const behindHeadline =
+    activeChapterKey === 'key'
+      ? { top: 'SMART', bottom: 'KEY' }
+      : activeChapterKey === 'watch'
+        ? { top: 'SERVIS', bottom: 'JAM' }
+        : { top: 'BUKA', bottom: 'BRANKAS' };
 
   // Dynamic caption strictly reflecting scroll stage when in 'scroll' mode
   const dynamicCaption =
     inspectMode !== 'scroll'
       ? activeInspect.caption
-      : heroProgress < 0.14
-        ? 'Gulir ke bawah untuk membuka lapisan smart key 3D.'
-        : heroProgress < 0.42
-          ? 'Memisahkan casing atas, inti PCB, dan casing bawah...'
-          : heroProgress < 0.68
-            ? 'Exploded View: Chip transponder immobilizer, koil LF & bilah CNC.'
-            : 'Menyatu kembali — lanjut gulir untuk info layanan & WhatsApp.';
+      : heroProgress < 0.1
+        ? 'Gulir ke bawah untuk membuka 3 lapisan smart key 3D.'
+        : heroProgress < 0.32
+          ? '01 · Smart Key — chip immobilizer, koil LF & bilah CNC.'
+          : heroProgress < 0.44
+            ? 'Transisi ke layanan servis jam tangan presisi...'
+            : heroProgress < 0.64
+              ? '02 · Servis Jam — kaca safir terangkat, roda gigi mesin berputar.'
+              : heroProgress < 0.78
+                ? '03 · Brankas — memutar roda vault & membuka kunci baja...'
+                : heroProgress < 0.94
+                  ? 'Brankas terbuka — baut pengunci tertarik & pintu baja berayun.'
+                  : 'Lanjut gulir untuk detail layanan & pemesanan WhatsApp.';
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
@@ -259,46 +305,94 @@ export function App() {
       </header>
 
       <main>
-        {/* 2. STICKY SCROLL-DRIVEN 3D HERO (195vh track pins the clean 3D stage as you scroll!) */}
-        <section id="beranda" className="relative h-[195vh] sm:h-[215vh] bg-[#03071E]">
-          <div className="sticky top-0 h-[100svh] min-h-[600px] flex flex-col justify-between overflow-hidden pt-[96px] sm:pt-[108px] pb-5 sm:pb-7 px-4 sm:px-6 lg:px-8">
-            {/* Centered 3D Smart Key Fob Canvas */}
-            <KeyFobCanvas
-              inspectMode={inspectMode}
-              onScrollStageChange={setHeroProgress}
-            />
-
-            {/* Clean radial spotlight aura behind 3D subject */}
+        {/* 2. STICKY SCROLL-DRIVEN 3D HERO (Key -> Watch -> Opening Safe) */}
+        <section id="beranda" className="relative h-[310vh] sm:h-[340vh] bg-[#03071E]">
+          <div className="sticky top-0 h-[100svh] min-h-[600px] flex flex-col justify-between overflow-hidden pt-[92px] sm:pt-[104px] pb-5 sm:pb-7 px-4 sm:px-6 lg:px-8">
+            {/* Layer 0: Deep cobalt studio spotlight aura */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 z-[1] pointer-events-none"
+              className="absolute inset-0 z-0 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(circle at 50% 44%, rgba(10,36,232,0.34) 0%, rgba(56,189,248,0.08) 28%, transparent 58%)',
+                  'radial-gradient(circle at 50% 45%, rgba(10,36,232,0.4) 0%, rgba(56,189,248,0.11) 28%, rgba(3,7,30,1) 66%)',
               }}
             />
 
-            {/* Seamless bottom fade into deep obsidian sections */}
+            {/* Layer 1: Giant editorial HEADLINE BEHIND the 3D WebGL objects */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-28 z-[2] pointer-events-none bg-gradient-to-t from-[#03071E] via-[#03071E]/60 to-transparent"
+              className="absolute inset-0 z-[1] flex items-center justify-center overflow-hidden pointer-events-none select-none"
+            >
+              <div
+                ref={headlineParallaxRef}
+                className="flex flex-col items-center justify-center text-center leading-[0.82] font-display font-bold uppercase tracking-[-0.04em] transition-opacity duration-500 will-change-transform"
+              >
+                <span
+                  className="text-transparent bg-clip-text bg-gradient-to-b from-white/28 via-sky-200/18 to-sky-400/5"
+                  style={{ fontSize: 'clamp(4.2rem, 16vw, 13.5rem)' }}
+                >
+                  {behindHeadline.top}
+                </span>
+                <span
+                  className="text-transparent bg-clip-text bg-gradient-to-b from-sky-300/24 via-blue-500/14 to-transparent -mt-1 sm:-mt-3"
+                  style={{ fontSize: 'clamp(4.2rem, 16vw, 13.5rem)' }}
+                >
+                  {behindHeadline.bottom}
+                </span>
+              </div>
+            </div>
+
+            {/* Layer 2: Transparent Real-3D Canvas (Key Fob, Luxury Watch, Armored Safe) */}
+            <KeyFobCanvas
+              inspectMode={inspectMode}
+              actionActive={actionActive}
+              onScrollStageChange={setHeroProgress}
+              onPointerParallax={handlePointerParallax}
             />
 
-            {/* Clean Top Brand Identity with generous clearance BELOW floating navbar */}
+            {/* Layer 3: Real-lens subtle optical vignette & seamless bottom obsidian fade */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-[3] pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(2,5,24,0.62) 100%)',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-28 z-[3] pointer-events-none bg-gradient-to-t from-[#03071E] via-[#03071E]/60 to-transparent"
+            />
+
+            {/* Clean Top Brand Identity */}
             <div className="relative z-10 mx-auto max-w-4xl w-full text-center">
               <p className="font-display text-xs sm:text-sm font-semibold tracking-[0.26em] text-[#38BDF8] uppercase">
                 Solution Your Key
               </p>
-              <p className="mt-1.5 text-[11px] sm:text-sm text-slate-300/90 leading-snug">
-                Spesialis Kunci Mobil &amp; Motor Keyless · Batam, Karimun &amp; Kepri
+              <p className="mt-1.5 text-[11px] sm:text-sm text-slate-300/90 leading-snug max-w-[300px] sm:max-w-none mx-auto">
+                Ahli Kunci · Servis Jam Tangan · Buka Brankas
+                <span className="hidden sm:inline"> · Batam, Karimun &amp; Kepri</span>
               </p>
             </div>
 
-            {/* Wide-Open 100% Unobstructed Center Showcase for the 3D Smart Key Fob */}
+            {/* Wide-Open Unobstructed Center Showcase for Real 3D Subjects */}
             <div className="flex-1 pointer-events-none" aria-hidden="true" />
 
-            {/* Compact Single-Row Control Dock (All 5 buttons fit cleanly even on narrow phones!) */}
+            {/* Compact Control Dock + Contextual Mechanism Action Button */}
             <div className="relative z-10 mx-auto max-w-4xl w-full flex flex-col items-center gap-2">
+              {inspectMode !== 'scroll' && activeInspect.actionOffLabel && (
+                <button
+                  type="button"
+                  onClick={() => setActionActive((v) => !v)}
+                  className="cta-cobalt inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-105 cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {actionActive ? activeInspect.actionOnLabel : activeInspect.actionOffLabel}
+                  </span>
+                </button>
+              )}
+
               <p className="text-[11px] sm:text-xs text-sky-200/90 text-center px-2 leading-snug min-h-[1.25rem]">
                 {dynamicCaption}
               </p>
@@ -306,7 +400,7 @@ export function App() {
               <div className="w-full flex justify-center">
                 <div
                   role="tablist"
-                  aria-label="Kontrol inspeksi Smart Key 3D"
+                  aria-label="Kontrol inspeksi 3D LOCKNESIA"
                   className="nav-glass rounded-full p-1 inline-flex items-center justify-center gap-0.5 sm:gap-1 max-w-full"
                 >
                   {INSPECT_OPTIONS.map((opt) => {
@@ -317,8 +411,8 @@ export function App() {
                         type="button"
                         role="tab"
                         aria-selected={active}
-                        onClick={() => setInspectMode(opt.id)}
-                        className={`px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                        onClick={() => handleModeChange(opt.id)}
+                        className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                           active
                             ? 'bg-[#0A24E8] text-white shadow-[0_0_18px_-4px_rgba(56,189,248,0.85)]'
                             : 'text-slate-300 hover:text-white'
@@ -332,7 +426,7 @@ export function App() {
               </div>
 
               {/* Subtle 2px scroll-progress hairline inside Hero */}
-              <div className="w-36 sm:w-48 h-[2px] rounded-full bg-sky-400/20 overflow-hidden mt-0.5">
+              <div className="w-40 sm:w-56 h-[2px] rounded-full bg-sky-400/20 overflow-hidden mt-0.5">
                 <div
                   className="h-full bg-gradient-to-r from-[#0A24E8] to-[#38BDF8] transition-[width] duration-75"
                   style={{ width: `${Math.round(heroProgress * 100)}%` }}
@@ -374,15 +468,14 @@ export function App() {
               className="font-display font-bold headline-gradient leading-[1.06] tracking-tight mx-auto will-change-transform"
               style={{ fontSize: 'clamp(2.15rem, 5.2vw, 4.1rem)', textWrap: 'balance' }}
             >
-              Ahli Kunci Mobil, Smart Key &amp; Motor Keyless.
+              Ahli Kunci, Servis Jam Tangan &amp; Buka Brankas.
             </h1>
 
             <p
               data-scroll-item
               className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto will-change-transform"
             >
-              Solusi presisi untuk kunci hilang total (All Key Lost), duplikat remote immobilizer,
-              hingga buka pintu mobil tanpa gores. Teknisi datang langsung ke lokasi Anda.
+              Solusi presisi untuk kunci mobil/motor hilang total, duplikat smart key, servis &amp; ganti baterai jam tangan, hingga pembukaan brankas tanpa merusak bodi.
             </p>
 
             <div
@@ -634,6 +727,76 @@ export function App() {
                   </div>
                 </TiltCard>
               </div>
+
+              <div data-scroll-card className="md:col-span-6 will-change-transform flex">
+                <TiltCard className="w-full glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                      <span className="font-display text-sm font-semibold text-[#38BDF8] tabular-nums">
+                        05 · Presisi Horologi
+                      </span>
+                      <Watch className="w-6 h-6 text-[#38BDF8]" />
+                    </div>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                      Servis &amp; Perbaikan Jam Tangan
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                      Ganti baterai jam analog &amp; digital, potong rantai atau pasang strap baru, penggantian kaca safir/crown &amp; sparepart, hingga servis mesin jam mati atau berembun.
+                    </p>
+                  </div>
+                  <div className="mt-7 pt-5 border-t border-sky-400/15 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs sm:text-sm text-sky-200/90">
+                      Baterai · Rantai · Sparepart · Mesin
+                    </span>
+                    <a
+                      href={`${WA_BASE}?text=${encodeURIComponent(
+                        'Halo LOCKNESIA, saya mau servis/ganti baterai jam tangan.'
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38BDF8] hover:text-sky-200 transition-colors"
+                    >
+                      <span>Tanya servis jam</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </TiltCard>
+              </div>
+
+              <div data-scroll-card className="md:col-span-6 will-change-transform flex">
+                <TiltCard className="w-full glass-panel rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                      <span className="font-display text-sm font-semibold text-[#38BDF8] tabular-nums">
+                        06 · Keamanan Berat
+                      </span>
+                      <Vault className="w-6 h-6 text-[#38BDF8]" />
+                    </div>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                      Buka &amp; Servis Brankas
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                      Penanganan brankas lupa kode kombinasi, kunci hilang atau macet, reset nomor rahasia, hingga perbaikan baut mekanis dan roda pengunci tanpa merusak bodi brankas.
+                    </p>
+                  </div>
+                  <div className="mt-7 pt-5 border-t border-sky-400/15 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-xs sm:text-sm text-sky-200/90">
+                      Buka brankas · Reset kode · Duplikat
+                    </span>
+                    <a
+                      href={`${WA_BASE}?text=${encodeURIComponent(
+                        'Halo LOCKNESIA, saya butuh bantuan buka/servis brankas.'
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38BDF8] hover:text-sky-200 transition-colors"
+                    >
+                      <span>Konsultasi brankas</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </TiltCard>
+              </div>
             </div>
           </div>
         </section>
@@ -763,7 +926,7 @@ export function App() {
             <div>
               <LocknesiaLogo />
               <p className="mt-2.5 text-sm text-slate-400 max-w-md">
-                Solution Your Key — Spesialis Kunci Mobil &amp; Motor Batam, Kepri &amp; Sekitarnya. Teknisi: Faisal Nurda.
+                Solution Your Key — Ahli Kunci Mobil &amp; Motor, Servis Jam Tangan &amp; Buka Brankas Batam, Kepri. Teknisi: Faisal Nurda.
               </p>
             </div>
 

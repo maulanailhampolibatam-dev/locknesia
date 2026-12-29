@@ -2,39 +2,99 @@ import type { FormEvent } from 'react';
 import { useMemo, useState } from 'react';
 import { Check, Copy, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
 
-const ISSUES = [
-  'Hilang Semua Kunci (All Key Lost)',
-  'Duplikat Smart Key / Remote',
-  'Upgrade Flip Key / Kunci Lipat',
-  'Pintu Mobil Terkunci',
-  'Servis Motor Keyless / Ganti Baterai',
-];
+type ServiceType = 'Mobil' | 'Motor' | 'Jam' | 'Brankas';
+
+const ISSUES_BY_TYPE: Record<ServiceType, string[]> = {
+  Mobil: [
+    'Hilang Semua Kunci (All Key Lost)',
+    'Duplikat Smart Key / Remote',
+    'Upgrade Flip Key / Kunci Lipat',
+    'Pintu Mobil Terkunci Tanpa Gores',
+    'Ganti Baterai & Casing Remote',
+  ],
+  Motor: [
+    'Servis Motor Keyless / Remote Hilang',
+    'Baca Barcode ID / SCU',
+    'Duplikat Remote Keyless',
+    'Ganti Baterai Remote',
+  ],
+  Jam: [
+    'Ganti Baterai Jam Tangan',
+    'Potong Rantai / Ganti Strap',
+    'Ganti Kaca, Crown & Sparepart',
+    'Servis Mesin Jam Mati / Berembun',
+  ],
+  Brankas: [
+    'Buka Brankas Lupa Kode / Kombinasi',
+    'Kunci Brankas Hilang / Patah',
+    'Reset Kombinasi & Servis Mekanisme',
+    'Duplikat Kunci Brankas',
+  ],
+};
 
 const QUICK_AREAS = ['Batam Centre', 'Nagoya', 'Batu Aji', 'Sekupang', 'Tanjung Pinang', 'Karimun'];
 
 export function WhatsAppForm() {
-  const [vehicleType, setVehicleType] = useState<'Mobil' | 'Motor'>('Mobil');
+  const [serviceType, setServiceType] = useState<ServiceType>('Mobil');
   const [model, setModel] = useState('');
-  const [issue, setIssue] = useState(ISSUES[0]);
+  const [issue, setIssue] = useState(ISSUES_BY_TYPE.Mobil[0]);
   const [location, setLocation] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [sent, setSent] = useState(false);
 
+  const issueOptions = ISSUES_BY_TYPE[serviceType];
+
+  const handleServiceTypeChange = (next: ServiceType) => {
+    setServiceType(next);
+    setIssue(ISSUES_BY_TYPE[next][0]);
+    if (error) setError(null);
+  };
+
+  const modelLabel =
+    serviceType === 'Jam'
+      ? 'Merek & Tipe Jam Tangan'
+      : serviceType === 'Brankas'
+        ? 'Merek & Ukuran Brankas'
+        : 'Merek & Tipe Kendaraan';
+
+  const modelPlaceholder =
+    serviceType === 'Mobil'
+      ? 'Contoh: Honda HR-V 2022'
+      : serviceType === 'Motor'
+        ? 'Contoh: Yamaha NMAX / Vespa'
+        : serviceType === 'Jam'
+          ? 'Contoh: Seiko 5 / Casio G-Shock'
+          : 'Contoh: Chubb / Ichiban / Krisbow';
+
+  const categoryText =
+    serviceType === 'Mobil'
+      ? 'Mobil / SUV / MPV'
+      : serviceType === 'Motor'
+        ? 'Motor Keyless'
+        : serviceType === 'Jam'
+          ? 'Servis Jam Tangan'
+          : 'Brankas & Vault';
+
   const structuredMessage = useMemo(() => {
     const cleanModel = model.trim() || '(Belum diisi)';
     const cleanLoc = location.trim() || '(Belum diisi)';
+    const securityNote =
+      serviceType === 'Mobil' || serviceType === 'Motor'
+        ? 'Saya siap menunjukkan STNK & KTP pemilik sah saat teknisi tiba. Mohon info estimasi biaya & waktu kedatangan. Terima kasih.'
+        : 'Mohon info estimasi biaya, ketersediaan sparepart, dan jadwal pengerjaan. Terima kasih.';
+
     return [
-      'Halo LOCKNESIA (Faisal Nurda), saya butuh bantuan ahli kunci:',
+      'Halo LOCKNESIA (Faisal Nurda), saya butuh bantuan:',
       '',
-      `• Jenis Kendaraan: ${vehicleType}`,
+      `• Kategori: ${categoryText}`,
       `• Merek & Tipe: ${cleanModel}`,
       `• Kendala: ${issue}`,
       `• Lokasi: ${cleanLoc}`,
       '',
-      'Saya siap menunjukkan STNK & KTP pemilik sah saat teknisi tiba. Mohon info estimasi biaya & waktu kedatangan. Terima kasih.',
+      securityNote,
     ].join('\n');
-  }, [vehicleType, model, issue, location]);
+  }, [categoryText, model, issue, location, serviceType]);
 
   const waUrl = useMemo(
     () => `https://wa.me/6282268335518?text=${encodeURIComponent(structuredMessage)}`,
@@ -44,7 +104,7 @@ export function WhatsAppForm() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (model.trim().length < 2) {
-      setError('Mohon isi merek dan tipe kendaraan Anda (contoh: Honda HR-V / Yamaha NMAX).');
+      setError(`Mohon isi ${modelLabel.toLowerCase()} Anda.`);
       return;
     }
     if (location.trim().length < 3) {
@@ -54,7 +114,6 @@ export function WhatsAppForm() {
     setError(null);
     setSent(true);
 
-    // Trigger anchor navigation cleanly instead of window.open
     const link = document.createElement('a');
     link.href = waUrl;
     link.target = '_blank';
@@ -79,24 +138,24 @@ export function WhatsAppForm() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Form Left Column */}
         <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-5" noValidate>
-          {/* Vehicle Type Segmented Control */}
+          {/* Category Segmented Control */}
           <div>
             <label className="block text-sm font-medium text-sky-100 mb-2">
-              Jenis Kendaraan
+              Kategori Layanan
             </label>
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#03071E]/80 border border-sky-400/20">
-              {(['Mobil', 'Motor'] as const).map((type) => (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 rounded-xl bg-[#03071E]/80 border border-sky-400/20">
+              {(['Mobil', 'Motor', 'Jam', 'Brankas'] as ServiceType[]).map((type) => (
                 <button
                   key={type}
                   type="button"
-                  onClick={() => setVehicleType(type)}
-                  className={`py-2.5 px-4 rounded-lg text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
-                    vehicleType === type
+                  onClick={() => handleServiceTypeChange(type)}
+                  className={`py-2.5 px-3 rounded-lg text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                    serviceType === type
                       ? 'bg-[#0A24E8] text-white shadow-[0_0_20px_-4px_rgba(56,189,248,0.65)]'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  {type === 'Mobil' ? 'Mobil / SUV / MPV' : 'Motor Keyless'}
+                  {type === 'Jam' ? 'Jam Tangan' : type}
                 </button>
               ))}
             </div>
@@ -104,35 +163,33 @@ export function WhatsAppForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="vehicle-model" className="block text-sm font-medium text-sky-100 mb-2">
-                Merek &amp; Tipe Kendaraan
+              <label htmlFor="service-model" className="block text-sm font-medium text-sky-100 mb-2">
+                {modelLabel}
               </label>
               <input
-                id="vehicle-model"
+                id="service-model"
                 type="text"
                 value={model}
                 onChange={(e) => {
                   setModel(e.target.value);
                   if (error) setError(null);
                 }}
-                placeholder={
-                  vehicleType === 'Mobil' ? 'Contoh: Honda HR-V 2022' : 'Contoh: Yamaha NMAX / Vespa'
-                }
+                placeholder={modelPlaceholder}
                 className="w-full rounded-xl bg-[#03071E]/85 border border-sky-400/25 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/25 transition"
               />
             </div>
 
             <div>
-              <label htmlFor="vehicle-issue" className="block text-sm font-medium text-sky-100 mb-2">
+              <label htmlFor="service-issue" className="block text-sm font-medium text-sky-100 mb-2">
                 Kendala Utama
               </label>
               <select
-                id="vehicle-issue"
+                id="service-issue"
                 value={issue}
                 onChange={(e) => setIssue(e.target.value)}
                 className="w-full rounded-xl bg-[#03071E]/85 border border-sky-400/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/25 transition"
               >
-                {ISSUES.map((opt) => (
+                {issueOptions.map((opt) => (
                   <option key={opt} value={opt} className="bg-[#03071E] text-white">
                     {opt}
                   </option>
@@ -142,13 +199,13 @@ export function WhatsAppForm() {
           </div>
 
           <div>
-            <label htmlFor="vehicle-location" className="block text-sm font-medium text-sky-100 mb-2">
+            <label htmlFor="service-location" className="block text-sm font-medium text-sky-100 mb-2">
               Lokasi di Batam / Kepri
             </label>
             <div className="relative">
               <MapPin className="w-4 h-4 text-[#38BDF8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
-                id="vehicle-location"
+                id="service-location"
                 type="text"
                 value={location}
                 onChange={(e) => {
@@ -239,7 +296,9 @@ export function WhatsAppForm() {
           <div className="flex items-start gap-2.5 pt-3 border-t border-sky-400/15 text-xs text-slate-300">
             <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              Siapkan STNK &amp; KTP pemilik sah saat teknisi tiba di lokasi untuk keamanan bersama.
+              {serviceType === 'Mobil' || serviceType === 'Motor'
+                ? 'Siapkan STNK & KTP pemilik sah saat teknisi tiba di lokasi untuk keamanan bersama.'
+                : 'Kirim foto kendala jam atau brankas via WhatsApp agar teknisi menyiapkan alat & sparepart tepat.'}
             </p>
           </div>
         </div>
