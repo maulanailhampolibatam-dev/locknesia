@@ -134,25 +134,25 @@ export function WhatsAppForm() {
   };
 
   return (
-    <div className="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
+    <div className="bg-[#0E121A] border border-[#1E2534] rounded-xl p-6 sm:p-8 lg:p-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Form Left Column */}
         <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-5" noValidate>
           {/* Category Segmented Control */}
           <div>
-            <label className="block text-sm font-medium text-sky-100 mb-2">
+            <label className="block text-sm font-medium text-slate-200 mb-2">
               Kategori Layanan
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1 rounded-xl bg-[#03071E]/80 border border-sky-400/20">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-lg bg-[#080A0F] border border-[#1E2534]">
               {(['Mobil', 'Motor', 'Jam', 'Brankas'] as ServiceType[]).map((type) => (
                 <button
                   key={type}
                   type="button"
                   onClick={() => handleServiceTypeChange(type)}
-                  className={`py-2.5 px-3 rounded-lg text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  className={`py-2.5 px-3 rounded-md text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     serviceType === type
-                      ? 'bg-[#0A24E8] text-white shadow-[0_0_20px_-4px_rgba(56,189,248,0.65)]'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-[#1D4ED8] text-white'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   {type === 'Jam' ? 'Jam Tangan' : type}
@@ -163,7 +163,7 @@ export function WhatsAppForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="service-model" className="block text-sm font-medium text-sky-100 mb-2">
+              <label htmlFor="service-model" className="block text-sm font-medium text-slate-200 mb-2">
                 {modelLabel}
               </label>
               <input
@@ -175,22 +175,22 @@ export function WhatsAppForm() {
                   if (error) setError(null);
                 }}
                 placeholder={modelPlaceholder}
-                className="w-full rounded-xl bg-[#03071E]/85 border border-sky-400/25 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/25 transition"
+                className="w-full rounded-lg bg-[#080A0F] border border-[#242D40] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#3B82F6] transition-colors"
               />
             </div>
 
             <div>
-              <label htmlFor="service-issue" className="block text-sm font-medium text-sky-100 mb-2">
+              <label htmlFor="service-issue" className="block text-sm font-medium text-slate-200 mb-2">
                 Kendala Utama
               </label>
               <select
                 id="service-issue"
                 value={issue}
                 onChange={(e) => setIssue(e.target.value)}
-                className="w-full rounded-xl bg-[#03071E]/85 border border-sky-400/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/25 transition"
+                className="w-full rounded-lg bg-[#080A0F] border border-[#242D40] px-4 py-3 text-sm text-white focus:outline-none focus:border-[#3B82F6] transition-colors"
               >
                 {issueOptions.map((opt) => (
-                  <option key={opt} value={opt} className="bg-[#03071E] text-white">
+                  <option key={opt} value={opt} className="bg-[#080A0F] text-white">
                     {opt}
                   </option>
                 ))}
@@ -199,11 +199,11 @@ export function WhatsAppForm() {
           </div>
 
           <div>
-            <label htmlFor="service-location" className="block text-sm font-medium text-sky-100 mb-2">
+            <label htmlFor="service-location" className="block text-sm font-medium text-slate-200 mb-2">
               Lokasi di Batam / Kepri
             </label>
             <div className="relative">
-              <MapPin className="w-4 h-4 text-[#38BDF8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="service-location"
                 type="text"
@@ -213,11 +213,11 @@ export function WhatsAppForm() {
                   if (error) setError(null);
                 }}
                 placeholder="Contoh: Batam Centre, depan Mega Mall"
-                className="w-full rounded-xl bg-[#03071E]/85 border border-sky-400/25 pl-10 pr-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#38BDF8] focus:ring-2 focus:ring-[#38BDF8]/25 transition"
+                className="w-full rounded-lg bg-[#080A0F] border border-[#242D40] pl-10 pr-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#3B82F6] transition-colors"
               />
             </div>
             <div className="flex flex-wrap gap-x-3 gap-y-1.5 mt-2.5 text-xs text-slate-400">
-              <span>Pilih cepat:</span>
+              <span>Area umum:</span>
               {QUICK_AREAS.map((area) => (
                 <button
                   key={area}
@@ -226,7 +226,7 @@ export function WhatsAppForm() {
                     setLocation(area);
                     if (error) setError(null);
                   }}
-                  className="text-sky-300/90 hover:text-sky-200 underline decoration-sky-400/30 underline-offset-4 cursor-pointer transition-colors"
+                  className="text-slate-300 hover:text-white underline decoration-slate-600 underline-offset-4 cursor-pointer transition-colors"
                 >
                   {area}
                 </button>
@@ -235,13 +235,13 @@ export function WhatsAppForm() {
           </div>
 
           {error && (
-            <p className="text-sm text-rose-300 bg-rose-950/50 border border-rose-500/30 rounded-xl px-4 py-2.5">
+            <p className="text-sm text-rose-300 bg-rose-950/50 border border-rose-500/30 rounded-lg px-4 py-2.5">
               {error}
             </p>
           )}
 
           {sent && !error && (
-            <p className="text-sm text-emerald-200 bg-emerald-950/45 border border-emerald-400/30 rounded-xl px-4 py-2.5 flex items-center gap-2">
+            <p className="text-sm text-emerald-200 bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-4 py-2.5 flex items-center gap-2">
               <Check className="w-4 h-4 shrink-0 text-emerald-400" />
               <span>
                 Pesan siap dikirim ke WhatsApp Faisal Nurda (0822-6833-5518). Jika tab tidak terbuka otomatis, tekan{' '}
@@ -261,19 +261,19 @@ export function WhatsAppForm() {
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
             <button
               type="submit"
-              className="cta-whatsapp flex-1 min-w-0 inline-flex items-center justify-center gap-2 rounded-xl px-4 sm:px-6 py-3.5 text-sm font-bold text-white text-center leading-snug transition-all cursor-pointer overflow-hidden"
+              className="cta-whatsapp flex-1 min-w-0 inline-flex items-center justify-center gap-2 rounded-lg px-4 sm:px-6 py-3.5 text-sm font-semibold text-center leading-snug transition-colors cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span className="truncate sm:whitespace-normal">
                 Kirim ke WhatsApp
-                <span className="hidden sm:inline font-semibold opacity-95"> · 0822-6833-5518</span>
+                <span className="hidden sm:inline opacity-90"> · 0822-6833-5518</span>
               </span>
             </button>
 
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold text-sky-100 border border-sky-400/30 bg-[#071440]/70 hover:bg-[#0c2164]/80 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm font-medium text-slate-200 border border-[#2A3346] bg-[#0B0E15] hover:bg-[#151B28] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'Tersalin' : 'Salin Pesan'}</span>
@@ -282,10 +282,10 @@ export function WhatsAppForm() {
         </form>
 
         {/* Live Structured WhatsApp Message Preview Right Column */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-2xl bg-[#020617]/80 border border-sky-400/18 p-5">
+        <div className="lg:col-span-5 flex flex-col justify-between gap-4 rounded-lg bg-[#080A0F] border border-[#1E2534] p-5">
           <div>
-            <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-sky-400/15">
-              <span className="text-xs font-semibold text-sky-300">Pratinjau Pesan WhatsApp</span>
+            <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#1E2534]">
+              <span className="text-xs font-medium text-slate-300">Pratinjau Pesan</span>
               <span className="text-xs text-slate-400 tabular-nums">0822-6833-5518</span>
             </div>
             <pre className="font-sans text-[13px] leading-relaxed text-slate-200 whitespace-pre-wrap break-words">
@@ -293,8 +293,8 @@ export function WhatsAppForm() {
             </pre>
           </div>
 
-          <div className="flex items-start gap-2.5 pt-3 border-t border-sky-400/15 text-xs text-slate-300">
-            <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 pt-3 border-t border-[#1E2534] text-xs text-slate-400">
+            <ShieldCheck className="w-4 h-4 text-[#60A5FA] shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               {serviceType === 'Mobil' || serviceType === 'Motor'
                 ? 'Siapkan STNK & KTP pemilik sah saat teknisi tiba di lokasi untuk keamanan bersama.'

@@ -157,9 +157,9 @@ export function KeyFobCanvas({
     scene.add(keyRig.floorGrid);
     scene.add(keyRig.particles);
 
-    // Subtle floor opacity so behind-headline remains sharp & atmospheric
-    (keyRig.floorGrid.material as THREE.LineBasicMaterial).opacity = 0.3;
-    (keyRig.particles.material as THREE.PointsMaterial).opacity = 0.36;
+    // Subtle matte studio floor grid & minimal ambient dust (no cyberpunk glow)
+    (keyRig.floorGrid.material as THREE.LineBasicMaterial).opacity = 0.11;
+    (keyRig.particles.material as THREE.PointsMaterial).opacity = 0.1;
 
     watchRig.root.visible = false;
     safeRig.root.visible = false;
